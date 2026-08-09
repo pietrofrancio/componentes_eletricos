@@ -1,0 +1,136 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #1c1c1c;
+    color: #e0e0e0;
+    line-height: 1.6;
+    padding-top: 135px; /* Evita que o cabeçalho fixo cubra o conteúdo inicial */
+}
+
+.cabecalho {
+    background-color: #2a2a2a;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* Garante que o cabeçalho fique sempre por cima */
+    padding: 20px 16px;
+    border-bottom: 3px solid #e07b20;
+}
+
+.titulo-principal {
+    font-size: 1.4em;
+    color: #e07b20;
+    margin-bottom: 12px;
+}
+
+.menu-navegacao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.menu-navegacao a {
+    color: #e0e0e0;
+    text-decoration: none;
+    border: 1px solid #e07b20;
+    padding: 8px 16px;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+.menu-navegacao a:hover {
+    background-color: #e07b20;
+    color: #1c1c1c;
+}
+
+.conteudo-principal {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px 16px;
+}
+
+.descricao {
+    font-size: 0.95em;
+    color: #aaa;
+    margin-bottom: 24px;
+}
+
+.lista-exercicios {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.item-exercicio {
+    border-bottom: 1px solid #3a3a3a;
+    padding: 24px 0;
+}
+
+.item-exercicio:last-child {
+    border-bottom: none;
+}
+
+.cabecalho-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.numero {
+    font-size: 2em;
+    font-weight: bold;
+    color: #e07b20;
+    line-height: 1;
+}
+
+.titulo-exercicio {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.container-video video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid #3a3a3a;
+}
+
+.container-video2 {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    border: 1px solid #3a3a3a;
+    overflow: hidden; 
+    display: block;
+}
+
+
+.container-video2 video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.rodape {
+    text-align: center;
+    padding: 20px;
+    background-color: #2a2a2a;
+    color: #888;
+    border-top: 3px solid #e07b20;
+    font-size: 0.85em;
+}
+
+hr{
+    border: 1px solid #3a3a3a;
+}

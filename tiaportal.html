@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styleTia.css">
+    <title>TIA Portal</title>
+</head>
+
+<body>
+    <header class="cabecalho">
+        <h1 class="titulo-principal">TIA Portal</h1>
+        <nav class="menu-navegacao">
+            <a href="./index.html">Página Principal</a>
+            <a href="./exercicios.html">Laboratório Digital</a>
+            <a href="./exerciciosCAD.html">CADe_SIMU</a>
+        </nav>
+    </header>
+
+    <main class="conteudo-principal">
+
+        <p class="introducao">
+            Se os simuladores são o lugar onde o raciocínio lógico e os diagramas de comandos elétricos ganham uma base sólida, é no <span class="destaque">TIA Portal</span> — o software da Siemens para programação de CLPs — que essa lógica sai do papel e vira automação de verdade. É ali que a lógica de relés estudada na teoria é traduzida em linguagem que o microprocessador de um CLP consegue executar.
+        </p>
+
+        <section class="secao-tia">
+            <h2 class="titulo-secao">Configurando o primeiro projeto</h2>
+            <ol class="lista-passos">
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">01</span>
+                        <h3 class="titulo-passo">Criando o projeto</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Ao abrir o TIA Portal, a tela inicial já mostra o caminho: clique em <span class="destaque">Create new project</span>. Defina um nome, escolha a pasta onde ele vai ficar salvo e confirme em "Create". Com isso, o ambiente de trabalho está pronto para receber o hardware.
+                    </p>
+                    <div class="imagem-tela">
+                        <img src="./img/tia/01-criar-projeto.png" alt="Tela de criação de novo projeto no TIA Portal">
+                    </div>
+                </li>
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">02</span>
+                        <h3 class="titulo-passo">Adicionando o hardware</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Com o projeto criado, vá até <span class="destaque">Devices & networks</span> e clique em "Add new device". Se abre então a lista completa de controladores, IHMs e sistemas da Siemens — é aqui que você informa ao software qual equipamento físico vai rodar o seu programa.
+                    </p>
+                    <div class="imagem-tela">
+                        <img src="./img/tia/02-add-device.png" alt="Tela de adição de novo dispositivo no TIA Portal">
+                    </div>
+                </li>
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">03</span>
+                        <h3 class="titulo-passo">Escolhendo o PLC</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Navegue pela árvore de equipamentos até a família do seu controlador — no exemplo, a linha SIMATIC S7-1200 — e selecione o modelo exato da CPU (aqui, a 1215C DC/DC/DC), incluindo a versão de firmware correspondente ao hardware real. Ao clicar em "Add", o TIA Portal já leva você direto para a Project view.
+                    </p>
+                    <div class="imagem-tela">
+                        <img src="./img/tia/03-escolher-plc.png" alt="Tela de seleção do modelo de CPU no TIA Portal">
+                    </div>
+                </li>
+
+            </ol>
+        </section>
+
+        <section class="secao-tia">
+            <h2 class="titulo-secao">Programando em Ladder</h2>
+            <ol class="lista-passos">
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">04</span>
+                        <h3 class="titulo-passo">Abrindo o Main [OB1]</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Na Project view, abra a pasta <span class="destaque">Program blocks</span> e dê um duplo clique em "Main [OB1]". Esse bloco de organização é o ponto de partida do programa, e é dentro da sua área de Network que a lógica ladder é montada, linha por linha.
+                    </p>
+                    <div class="imagem-tela">
+                        <img src="./img/tia/04-main-ob1.png" alt="Tela do bloco Main OB1 no TIA Portal">
+                    </div>
+                </li>
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">05</span>
+                        <h3 class="titulo-passo">Contato NA (Normalmente Aberto)</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Pense nele como um interruptor que começa desligado: só deixa a energia lógica passar quando a variável associada é acionada, ou seja, quando assume o nível lógico 1.
+                    </p>
+                    <div class="imagem-diagrama">
+                        <img src="./img/tia/05-contato-na.png" alt="Diagrama ladder de um contato normalmente aberto">
+                    </div>
+                </li>
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">06</span>
+                        <h3 class="titulo-passo">Contato NF (Normalmente Fechado)</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Funciona ao contrário do NA: começa fechado, deixando a energia passar livremente enquanto está em repouso (nível lógico 0), e só interrompe a passagem quando a variável é acionada.
+                    </p>
+                    <div class="imagem-diagrama">
+                        <img src="./img/tia/06-contato-nf.png" alt="Diagrama ladder de um contato normalmente fechado">
+                    </div>
+                </li>
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">07</span>
+                        <h3 class="titulo-passo">Bobinas Set e Reset</h3>
+                    </div>
+                    <p class="texto-passo">
+                        As bobinas <span class="destaque">S</span> (Set) e <span class="destaque">R</span> (Reset) memorizam o estado de uma saída de forma permanente. A bobina S liga a saída assim que recebe o sinal e a mantém ligada mesmo depois que o sinal desaparece; a bobina R faz o oposto, desligando e mantendo a saída apagada.
+                    </p>
+                    <p class="texto-passo">
+                        E se as duas receberem sinal ao mesmo tempo? O Reset sempre vence — porque o CLP lê o programa de cima para baixo, e a linha do Reset acaba sendo executada por último.
+                    </p>
+                    <div class="imagem-diagrama">
+                        <img src="./img/tia/07-set-reset.png" alt="Diagrama ladder com bobinas Set e Reset">
+                    </div>
+                </li>
+
+            </ol>
+        </section>
+
+        <section class="secao-tia">
+            <h2 class="titulo-secao">Temporizadores, contadores e comparadores</h2>
+            <ol class="lista-passos">
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">08</span>
+                        <h3 class="titulo-passo">Temporizador TON (Atraso na Ligação)</h3>
+                    </div>
+                    <div class="aviso">
+                        <span class="aviso-icone">⚠</span>
+                        <span>O TON só libera a saída depois que o tempo definido no pino PT se esgota, contado a partir do momento em que recebe o sinal de entrada. Se o sinal cair antes do tempo terminar, a contagem zera imediatamente — não existe memória parcial.</span>
+                    </div>
+                </li>
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">09</span>
+                        <h3 class="titulo-passo">Temporizador TOF (Atraso no Desligamento)</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Inverte a lógica do TON: liga a saída imediatamente ao receber o sinal, mas atrasa o desligamento. Quando o sinal de entrada cai, o tempo do pino PT começa a ser contado, e só quando essa contagem termina a saída realmente desliga.
+                    </p>
+                    <div class="imagem-diagrama">
+                        <img src="./img/tia/08-tof.png" alt="Diagrama ladder de um temporizador TOF">
+                    </div>
+                </li>
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">10</span>
+                        <h3 class="titulo-passo">Contador CTU (contagem crescente)</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Só aciona a saída depois de acumular a quantidade de pulsos definida no pino PV. Cada pulso recebido no pino CU soma +1 à contagem, e um sinal no pino R zera tudo na hora.
+                    </p>
+                    <div class="imagem-diagrama">
+                        <img src="./img/tia/09-ctu.png" alt="Diagrama ladder de um contador CTU">
+                    </div>
+                </li>
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">11</span>
+                        <h3 class="titulo-passo">Contador CTUD (crescente e decrescente)</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Uma versão mais completa do contador: soma pulsos recebidos no pino CU e subtrai os recebidos no pino CD, com saídas independentes para quando o limite superior (QU) e o inferior (QD) são atingidos. O pino PV define o valor máximo, e o pino R zera a contagem a qualquer momento.
+                    </p>
+                    <div class="imagem-diagrama">
+                        <img src="./img/tia/10-ctud.png" alt="Diagrama ladder de um contador CTUD">
+                    </div>
+                </li>
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">12</span>
+                        <h3 class="titulo-passo">Comparadores</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Monitoram uma variável em tempo real e só liberam a passagem de energia quando a condição matemática configurada é verdadeira — no exemplo abaixo, um comparador "Maior que" (&gt;). Na parte de cima do bloco fica a tag observada; embaixo, o valor de referência. Assim que o valor monitorado ultrapassa o limite, o comparador fecha o contato e envia o sinal adiante.
+                    </p>
+                    <div class="imagem-diagrama">
+                        <img src="./img/tia/11-comparador.png" alt="Diagrama ladder com um comparador Maior que">
+                    </div>
+                </li>
+
+            </ol>
+        </section>
+
+        <section class="secao-tia">
+            <h2 class="titulo-secao">Blocos de Função (FB)</h2>
+            <ol class="lista-passos">
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">13</span>
+                        <h3 class="titulo-passo">Por que usar um Function Block</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Um <span class="destaque">Function Block</span> é um código escrito uma única vez e reaproveitado quantas vezes for preciso. A diferença dele para uma função comum é que o FB tem memória própria. Na prática: se a planta tem dez motores idênticos, a lógica de um motor é escrita uma vez dentro do FB e reutilizada para os outros nove.
+                    </p>
+                    <p class="texto-passo">
+                        Antes de programar, também é preciso mapear o que existe fisicamente na máquina — isso é feito na <span class="destaque">Default tag table</span>, onde cada variável ganha um nome e um endereço:
+                    </p>
+                    <ul class="lista-enderecos">
+                        <li><span>I</span> — entradas</li>
+                        <li><span>Q</span> — saídas</li>
+                        <li><span>M</span> — memórias internas</li>
+                    </ul>
+                    <div class="imagem-diagrama">
+                        <img src="./img/tia/12-tags.png" alt="Tabela padrão de tags no TIA Portal">
+                    </div>
+                </li>
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">14</span>
+                        <h3 class="titulo-passo">Criando o bloco</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Na pasta Program blocks, clique em "Add new block", escolha <span class="destaque">Function block</span>, dê um nome ao bloco e selecione LAD (Ladder) como linguagem de programação.
+                    </p>
+                    <div class="imagem-tela">
+                        <img src="./img/tia/13-add-block.png" alt="Janela de criação de um novo bloco no TIA Portal">
+                    </div>
+                </li>
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">15</span>
+                        <h3 class="titulo-passo">A interface do bloco</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Dentro do FB recém-criado, defina as variáveis locais na tabela do topo: as entradas em <span class="destaque">Input</span> e as saídas em <span class="destaque">Output</span>. Elas ainda não têm endereço físico — isso só vai acontecer quando o bloco for "amarrado" ao seu Data Block, na hora da chamada.
+                    </p>
+                    <div class="imagem-diagrama">
+                        <img src="./img/tia/14-fb-interface.png" alt="Tabela de interface de um Function Block">
+                    </div>
+                </li>
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">16</span>
+                        <h3 class="titulo-passo">A lógica interna</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Com as variáveis locais criadas, monte o programa normalmente dentro do bloco, mas usando as próprias tags do FB no lugar de endereços físicos.
+                    </p>
+                    <div class="imagem-diagrama">
+                        <img src="./img/tia/15-fb-logica.png" alt="Diagrama ladder dentro de um Function Block, usando variáveis locais">
+                    </div>
+                </li>
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">17</span>
+                        <h3 class="titulo-passo">Chamando o FB no OB1</h3>
+                    </div>
+                    <p class="texto-passo">
+                        De volta ao Main [OB1], arraste o Function Block para dentro de uma Network. O TIA Portal vai pedir a criação de um Data Block de instância — é ele quem armazena permanentemente os dados desse FB.
+                    </p>
+                    <div class="imagem-diagrama">
+                        <img src="./img/tia/16-call-options.png" alt="Janela de opções de chamada de um Function Block">
+                    </div>
+                </li>
+
+                <li class="passo">
+                    <div class="cabecalho-passo">
+                        <span class="numero">18</span>
+                        <h3 class="titulo-passo">Amarrando as variáveis</h3>
+                    </div>
+                    <p class="texto-passo">
+                        Por fim, conecte as entradas e saídas do bloco aos endereços físicos reais (como %I0.0 e %Q0.0). É esse último passo que liga a lógica genérica escrita dentro do FB aos sinais que realmente existem na máquina.
+                    </p>
+                    <div class="imagem-diagrama">
+                        <img src="./img/tia/17-fb-chamada.png" alt="Bloco de função chamado dentro do Main OB1, com variáveis amarradas aos endereços físicos">
+                    </div>
+                </li>
+
+            </ol>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        Desenvolvido por &copy;Pietro Francio de Miranda
+    </footer>
+
+</body>
+
+</html>

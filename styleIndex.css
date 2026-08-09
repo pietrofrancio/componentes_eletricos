@@ -1,0 +1,155 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #1c1c1c;
+    color: #e0e0e0;
+    line-height: 1.6;
+    padding-top: 135px; 
+}
+
+.cabecalho {
+    background-color: #2a2a2a;
+    padding: 20px 16px;
+    border-bottom: 3px solid #e07b20;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; 
+}
+
+.titulo-principal {
+    font-size: 1.4em;
+    color: #e07b20;
+    margin-bottom: 12px;
+}
+
+.menu-navegacao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.menu-navegacao a {
+    color: #e0e0e0;
+    text-decoration: none;
+    border: 1px solid #e07b20;
+    padding: 8px 16px;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+.menu-navegacao a:hover {
+    background-color: #e07b20;
+    color: #1c1c1c;
+}
+
+.conteudo-principal {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 30px 16px;
+}
+
+.lista-componentes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.item-componente {
+    border-bottom: 1px solid #3a3a3a;
+    padding: 28px 0;
+}
+
+.item-componente:last-child {
+    border-bottom: none;
+}
+
+.cabecalho-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.numero {
+    font-size: 2em;
+    font-weight: bold;
+    color: #e07b20;
+    line-height: 1;
+}
+
+.nome-componente {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.texto-conceito, .texto-aplicacao {
+    margin-bottom: 8px;
+    font-size: clamp(13px, 3.5vw, 15px);
+    color: #c8c8c8;
+}
+
+.destaque {
+    font-weight: bold;
+    color: #e07b20;
+}
+
+.bloco-midia {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+    align-items: flex-start;
+}
+
+.coluna-img {
+    flex: 1 1 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.coluna-img img {
+    width: 100%;
+    max-width: 160px;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid #3a3a3a;
+}
+
+.legenda {
+    font-size: 0.75em;
+    color: #888;
+    text-align: center;
+}
+
+.coluna-video {
+    flex: 3 1 260px;
+    min-width: 0;
+}
+
+.coluna-video iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border-radius: 4px;
+    border: none;
+    display: block;
+}
+
+.rodape {
+    text-align: center;
+    padding: 20px;
+    background-color: #2a2a2a;
+    color: #888;
+    border-top: 3px solid #e07b20;
+    font-size: 0.85em;
+}
